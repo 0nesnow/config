@@ -1,0 +1,5 @@
+require("config.options")
+require("config.keyBindings")
+require("config.lazy")
+require("config.autocommands")
+require("current-theme")

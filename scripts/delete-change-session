@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+choose_session=$(tmux ls | awk -F[:] '{print $1}' | fzf)
+
+

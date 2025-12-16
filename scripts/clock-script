@@ -1,0 +1,3 @@
+tmux new-ses -d -s clock
+tmux send-keys -t clock tmux\ clock-mode 'C-j'
+tmux a -t clock

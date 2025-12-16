@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+
+#check if a directory is provided
+
+string=$(echo $(tmux ls | awk -F[:] '{ print $1; }'))
+
+IFS=' ' read -r -a array <<< "$string"
+
+if [ ! -z "$1" ]; then
+path=$1
+else
+path=$(find /home/ali -type d | fzf)
+fi
+
+#dirname=${path##*/}
+
+#if [ ${dirname:0:1} == "." ]; then
+
+#    dirname=${dirname:1}
+
+#    echo $dirname
+
+#fi
+
+dirname=$(basename "$path" | tr . _)
+
+# echo $dirname
+
+    if [ -z $path ]; then
+    exit
+    fi
+    if [[ " ${array[*]} " =~ [[:space:]]${dirname}[[:space:]] ]]; then
+    # echo "session already created"
+    exit
+    fi
+
+tmux new-session -s $dirname -c $path -d
+
+if tmux info &> /dev/null; then 
+tmux switch -t $dirname
+else
+    tmux a -t ${dirname}
+fi
+
